@@ -1,0 +1,8 @@
+// 200. Number of Islands
+// https://leetcode.com/problems/number-of-islands/
+// https://leetcode.cn/problems/number-of-islands/
+// Language: Go
+
+package main
+
+// TODO: paste your accepted solution here
