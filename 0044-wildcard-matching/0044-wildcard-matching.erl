@@ -33,11 +33,12 @@ is_match(S, P) -> loop(S, P, 0, 0, -1, 0).
 loop(S, P, I, J, Star, Mark) ->
     M = byte_size(S),
     N = byte_size(P),
+    PC = case J < N of true -> binary:at(P, J); false -> none end,
+    SC = case I < M of true -> binary:at(S, I); false -> none end,
     if
         I =:= M -> skip(P, J, N);
-        J < N andalso (binary:at(P, J) =:= $? orelse binary:at(P, J) =:= binary:at(S, I)) ->
-            loop(S, P, I + 1, J + 1, Star, Mark);
-        J < N andalso binary:at(P, J) =:= $* -> loop(S, P, I, J + 1, J, I);
+        PC =:= $?; PC =:= SC -> loop(S, P, I + 1, J + 1, Star, Mark);
+        PC =:= $* -> loop(S, P, I, J + 1, J, I);
         Star =/= -1 -> loop(S, P, Mark + 1, Star + 1, Star, Mark + 1);
         true -> false
     end.
