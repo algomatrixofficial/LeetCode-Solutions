@@ -14,16 +14,16 @@
 %% Better Approach
 %%
 %% -spec swap_pairs(Head :: #list_node{} | null) -> #list_node{} | null.
-%% swap_pairs(null) -> null;
-%% swap_pairs(#list_node{next = null} = H) -> H;
-%% swap_pairs(#list_node{val = A, next = #list_node{val = B, next = Rest}}) ->
-%%     #list_node{val = B, next = #list_node{val = A, next = swap_pairs(Rest)}}.
+%% swap_pairs(Head) ->
+%%     Vals = collect(Head, []),
+%%     lists:foldl(fun(X, Next) -> #list_node{val = X, next = Next} end, null, Vals).
+%%
+%% collect(null, Acc) -> Acc;
+%% collect(#list_node{val = A, next = null}, Acc) -> [A | Acc];
+%% collect(#list_node{val = A, next = #list_node{val = B, next = Rest}}, Acc) -> collect(Rest, [A, B | Acc]).
 
 -spec swap_pairs(Head :: #list_node{} | null) -> #list_node{} | null.
-swap_pairs(Head) ->
-    Vals = collect(Head, []),
-    lists:foldl(fun(X, Next) -> #list_node{val = X, next = Next} end, null, Vals).
-
-collect(null, Acc) -> Acc;
-collect(#list_node{val = A, next = null}, Acc) -> [A | Acc];
-collect(#list_node{val = A, next = #list_node{val = B, next = Rest}}, Acc) -> collect(Rest, [A, B | Acc]).
+swap_pairs(null) -> null;
+swap_pairs(#list_node{next = null} = Head) -> Head;
+swap_pairs(#list_node{next = Second} = First) ->
+    Second#list_node{next = First#list_node{next = swap_pairs(Second#list_node.next)}}.
