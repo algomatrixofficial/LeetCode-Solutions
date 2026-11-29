@@ -242,3 +242,19 @@ LeetCode-Solutions/
 ---
 
 <p align="center">⭐ If this helps you, consider starring the repo and subscribing on YouTube!</p>
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## String
+|  |
+| ------- |
+| [0010-regular-expression-matching](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/0010-regular-expression-matching) |
+## Dynamic Programming
+|  |
+| ------- |
+| [0010-regular-expression-matching](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/0010-regular-expression-matching) |
+## Recursion
+|  |
+| ------- |
+| [0010-regular-expression-matching](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/0010-regular-expression-matching) |
+<!---LeetCode Topics End-->
