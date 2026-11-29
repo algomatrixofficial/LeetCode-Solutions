@@ -7,8 +7,7 @@
 #     |> to_list()
 #     |> Enum.chunk_every(2)
 #     |> Enum.flat_map(&Enum.reverse/1)
-#     |> Enum.reverse()
-#     |> Enum.reduce(nil, fn x, next -> %ListNode{val: x, next: next} end)
+#     |> List.foldr(nil, fn x, next -> %ListNode{val: x, next: next} end)
 #   end
 #
 #   defp to_list(nil), do: []
@@ -19,11 +18,15 @@
 #
 # defmodule Solution do
 #   @spec swap_pairs(head :: ListNode.t | nil) :: ListNode.t | nil
-#   def swap_pairs(nil), do: nil
-#   def swap_pairs(%ListNode{next: nil} = head), do: head
-#   def swap_pairs(%ListNode{val: a, next: %ListNode{val: b, next: rest}}) do
-#     %ListNode{val: b, next: %ListNode{val: a, next: swap_pairs(rest)}}
+#   def swap_pairs(head) do
+#     head
+#     |> collect([])
+#     |> Enum.reduce(nil, fn x, next -> %ListNode{val: x, next: next} end)
 #   end
+#
+#   def collect(nil, acc), do: acc
+#   def collect(%ListNode{val: a, next: nil}, acc), do: [a | acc]
+#   def collect(%ListNode{val: a, next: %ListNode{val: b, next: rest}}, acc), do: collect(rest, [a, b | acc])
 # end
 
 defmodule Solution do
