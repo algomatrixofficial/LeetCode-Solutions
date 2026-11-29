@@ -1,24 +1,13 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
-
 /*
 Brute Force
 
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        java.util.List<Integer> a = new java.util.ArrayList<>();
-        java.util.List<Integer> b = new java.util.ArrayList<>();
+        List<Integer> a = new ArrayList<>();
+        List<Integer> b = new ArrayList<>();
         for (ListNode p = l1; p != null; p = p.next) a.add(p.val);
         for (ListNode p = l2; p != null; p = p.next) b.add(p.val);
-        java.util.List<Integer> sum = new java.util.ArrayList<>();
+        List<Integer> sum = new ArrayList<>();
         int carry = 0;
         for (int i = 0; i < Math.max(a.size(), b.size()); i++) {
             int s = carry;
@@ -46,7 +35,7 @@ class Solution {
         return add(l1, l2, 0);
     }
 
-    private ListNode add(ListNode a, ListNode b, int carry) {
+    ListNode add(ListNode a, ListNode b, int carry) {
         if (a == null && b == null && carry == 0) return null;
         int s = carry;
         if (a != null) s += a.val;
