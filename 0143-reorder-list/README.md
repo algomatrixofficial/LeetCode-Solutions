@@ -1,57 +1,36 @@
-# 143. Reorder List
+<h2><a href="https://leetcode.com/problems/reorder-list">143. Reorder List</a></h2><h3>Medium</h3><hr><p>You are given the head of a singly linked-list. The list can be represented as:</p>
 
-![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) ![Topic](https://img.shields.io/badge/Topic-Linked%20List-6f42c1?style=flat-square) ![Languages](https://img.shields.io/badge/Languages-20-0a7cff?style=flat-square)
+<pre>
+L<sub>0</sub> &rarr; L<sub>1</sub> &rarr; &hellip; &rarr; L<sub>n - 1</sub> &rarr; L<sub>n</sub>
+</pre>
 
-| | |
-|---|---|
-| 🔗 **LeetCode** | [leetcode.com](https://leetcode.com/problems/reorder-list/) · [leetcode.cn](https://leetcode.cn/problems/reorder-list/) |
-| ▶️ **YouTube** | _Add video link here_ |
+<p><em>Reorder the list to be on the following form:</em></p>
 
----
+<pre>
+L<sub>0</sub> &rarr; L<sub>n</sub> &rarr; L<sub>1</sub> &rarr; L<sub>n - 1</sub> &rarr; L<sub>2</sub> &rarr; L<sub>n - 2</sub> &rarr; &hellip;
+</pre>
 
-## ▶️ YouTube Description
+<p>You may not modify the values in the list&#39;s nodes. Only nodes themselves may be changed.</p>
 
-<!-- Paste your YouTube video description below -->
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2021/03/04/reorder1linked-list.jpg" style="width: 422px; height: 222px;" />
+<pre>
+<strong>Input:</strong> head = [1,2,3,4]
+<strong>Output:</strong> [1,4,2,3]
+</pre>
 
-_Coming soon._
+<p><strong class="example">Example 2:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2021/03/09/reorder2-linked-list.jpg" style="width: 542px; height: 222px;" />
+<pre>
+<strong>Input:</strong> head = [1,2,3,4,5]
+<strong>Output:</strong> [1,5,2,4,3]
+</pre>
 
----
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
 
-## 🧠 Approach
-
-_Explain the idea here._
-
-## ⏱️ Complexity
-
-| Time | Space |
-|------|-------|
-| `O(?)` | `O(?)` |
-
-## 💻 Solutions
-
-| Language | File |
-|---|---|
-| C++ | [`solution.cpp`](./solution.cpp) |
-| Java | [`Solution.java`](./Solution.java) |
-| Python | [`solution_python2.py`](./solution_python2.py) |
-| Python3 | [`solution.py`](./solution.py) |
-| C | [`solution.c`](./solution.c) |
-| C# | [`Solution.cs`](./Solution.cs) |
-| JavaScript | [`solution.js`](./solution.js) |
-| TypeScript | [`solution.ts`](./solution.ts) |
-| PHP | [`solution.php`](./solution.php) |
-| Swift | [`Solution.swift`](./Solution.swift) |
-| Kotlin | [`Solution.kt`](./Solution.kt) |
-| Dart | [`solution.dart`](./solution.dart) |
-| Go | [`solution.go`](./solution.go) |
-| Ruby | [`solution.rb`](./solution.rb) |
-| Scala | [`Solution.scala`](./Solution.scala) |
-| Rust | [`solution.rs`](./solution.rs) |
-| Racket | [`solution.rkt`](./solution.rkt) |
-| Erlang | [`solution.erl`](./solution.erl) |
-| Elixir | [`solution.ex`](./solution.ex) |
-| Cangjie | [`solution.cj`](./solution.cj) |
-
----
-
-<p align="center"><a href="../README.md">⬅ Back to all problems</a></p>
+<ul>
+	<li>The number of nodes in the list is in the range <code>[1, 5 * 10<sup>4</sup>]</code>.</li>
+	<li><code>1 &lt;= Node.val &lt;= 1000</code></li>
+</ul>
