@@ -61,9 +61,9 @@ int calculate(char* s) {
 
 int calculate(char* s) {
     int n = strlen(s);
-    int* st = malloc(sizeof(int) * (2 * n + 2));
+    long long* st = malloc(sizeof(long long) * (2 * n + 2));
     int top = 0;
-    int res = 0, sign = 1, num = 0;
+    long long res = 0, sign = 1, num = 0;
     for (int i = 0; i < n; i++) {
         char c = s[i];
         if (c >= '0' && c <= '9') {
