@@ -65,43 +65,46 @@ class Solution {
 }
 */
 
+import 'dart:typed_data';
+
 class Solution {
   int longestMirrorSubsequence(List<int> nums) {
-    final n = nums.length, w = 26 * 1001;
-    final pre = List<bool>.filled((n + 1) * w, false);
-    final suf = List<bool>.filled((n + 1) * w, false);
-    pre[500] = true;
-    suf[n * w + 500] = true;
+    final n = nums.length, K = n ~/ 2 + 1, W = 1001, R = K * W;
+    final pre = Uint8List((n + 1) * R), suf = Uint8List((n + 1) * R);
+    pre[500] = 1;
+    suf[n * R + 500] = 1;
     for (var i = 0; i < n; i++) {
-      final x = nums[i], a = i * w, b = (i + 1) * w;
-      for (var k = 0; k < 26; k++) {
-        for (var s = 0; s <= 1000; s++) {
-          final p = s - x;
-          pre[b + k * 1001 + s] = pre[a + k * 1001 + s] || (k > 0 && p >= 0 && p <= 1000 && pre[a + (k - 1) * 1001 + p]);
+      final x = nums[i], a = i * R, b = (i + 1) * R;
+      pre.setRange(b, b + R, pre, a);
+      for (var k = 1; k < K && k <= i + 1; k++) {
+        final hi = 500 + 20 * (k - 1);
+        for (var s = 500 - 20 * (k - 1); s <= hi; s++) {
+          if (pre[a + (k - 1) * W + s] == 1) pre[b + k * W + s + x] = 1;
         }
       }
     }
     for (var i = n - 1; i >= 0; i--) {
-      final x = nums[i], a = (i + 1) * w, b = i * w;
-      for (var k = 0; k < 26; k++) {
-        for (var s = 0; s <= 1000; s++) {
-          final p = s - x;
-          suf[b + k * 1001 + s] = suf[a + k * 1001 + s] || (k > 0 && p >= 0 && p <= 1000 && suf[a + (k - 1) * 1001 + p]);
+      final x = nums[i], a = (i + 1) * R, b = i * R;
+      suf.setRange(b, b + R, suf, a);
+      for (var k = 1; k < K && k <= n - i; k++) {
+        final hi = 500 + 20 * (k - 1);
+        for (var s = 500 - 20 * (k - 1); s <= hi; s++) {
+          if (suf[a + (k - 1) * W + s] == 1) suf[b + k * W + s + x] = 1;
         }
       }
     }
     var best = 1;
     for (var b = 0; b <= n; b++) {
-      for (var k = 1; k < 26; k++) {
-        for (var s = 0; s <= 1000; s++) {
-          if (pre[b * w + k * 1001 + s] && suf[b * w + k * 1001 + s] && 2 * k > best) best = 2 * k;
+      for (var k = 1; k < K; k++) {
+        for (var s = 500 - 20 * k; s <= 500 + 20 * k; s++) {
+          if (pre[b * R + k * W + s] == 1 && suf[b * R + k * W + s] == 1 && 2 * k > best) best = 2 * k;
         }
       }
     }
     for (var p = 0; p < n; p++) {
-      for (var k = 1; k < 26; k++) {
-        for (var s = 0; s <= 1000; s++) {
-          if (pre[p * w + k * 1001 + s] && suf[(p + 1) * w + k * 1001 + s] && 2 * k + 1 > best) best = 2 * k + 1;
+      for (var k = 1; k < K; k++) {
+        for (var s = 500 - 20 * k; s <= 500 + 20 * k; s++) {
+          if (pre[p * R + k * W + s] == 1 && suf[(p + 1) * R + k * W + s] == 1 && 2 * k + 1 > best) best = 2 * k + 1;
         }
       }
     }
