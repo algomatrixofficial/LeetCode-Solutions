@@ -1,57 +1,42 @@
-# 141. Linked List Cycle
+<h2><a href="https://leetcode.com/problems/linked-list-cycle">141. Linked List Cycle</a></h2><h3>Easy</h3><hr><p>Given <code>head</code>, the head of a linked list, determine if the linked list has a cycle in it.</p>
 
-![Easy](https://img.shields.io/badge/Difficulty-Easy-00b8a3?style=flat-square) ![Topic](https://img.shields.io/badge/Topic-Linked%20List-6f42c1?style=flat-square) ![Languages](https://img.shields.io/badge/Languages-20-0a7cff?style=flat-square)
+<p>There is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the&nbsp;<code>next</code>&nbsp;pointer. Internally, <code>pos</code>&nbsp;is used to denote the index of the node that&nbsp;tail&#39;s&nbsp;<code>next</code>&nbsp;pointer is connected to.&nbsp;<strong>Note that&nbsp;<code>pos</code>&nbsp;is not passed as a parameter</strong>.</p>
 
-| | |
-|---|---|
-| 🔗 **LeetCode** | [leetcode.com](https://leetcode.com/problems/linked-list-cycle/) · [leetcode.cn](https://leetcode.cn/problems/linked-list-cycle/) |
-| ▶️ **YouTube** | _Add video link here_ |
+<p>Return&nbsp;<code>true</code><em> if there is a cycle in the linked list</em>. Otherwise, return <code>false</code>.</p>
 
----
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist.png" style="width: 300px; height: 97px; margin-top: 8px; margin-bottom: 8px;" />
+<pre>
+<strong>Input:</strong> head = [3,2,0,-4], pos = 1
+<strong>Output:</strong> true
+<strong>Explanation:</strong> There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).
+</pre>
 
-## ▶️ YouTube Description
+<p><strong class="example">Example 2:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test2.png" style="width: 141px; height: 74px;" />
+<pre>
+<strong>Input:</strong> head = [1,2], pos = 0
+<strong>Output:</strong> true
+<strong>Explanation:</strong> There is a cycle in the linked list, where the tail connects to the 0th node.
+</pre>
 
-<!-- Paste your YouTube video description below -->
+<p><strong class="example">Example 3:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test3.png" style="width: 45px; height: 45px;" />
+<pre>
+<strong>Input:</strong> head = [1], pos = -1
+<strong>Output:</strong> false
+<strong>Explanation:</strong> There is no cycle in the linked list.
+</pre>
 
-_Coming soon._
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
 
----
+<ul>
+	<li>The number of the nodes in the list is in the range <code>[0, 10<sup>4</sup>]</code>.</li>
+	<li><code>-10<sup>5</sup> &lt;= Node.val &lt;= 10<sup>5</sup></code></li>
+	<li><code>pos</code> is <code>-1</code> or a <strong>valid index</strong> in the linked-list.</li>
+</ul>
 
-## 🧠 Approach
-
-_Explain the idea here._
-
-## ⏱️ Complexity
-
-| Time | Space |
-|------|-------|
-| `O(?)` | `O(?)` |
-
-## 💻 Solutions
-
-| Language | File |
-|---|---|
-| C++ | [`solution.cpp`](./solution.cpp) |
-| Java | [`Solution.java`](./Solution.java) |
-| Python | [`solution_python2.py`](./solution_python2.py) |
-| Python3 | [`solution.py`](./solution.py) |
-| C | [`solution.c`](./solution.c) |
-| C# | [`Solution.cs`](./Solution.cs) |
-| JavaScript | [`solution.js`](./solution.js) |
-| TypeScript | [`solution.ts`](./solution.ts) |
-| PHP | [`solution.php`](./solution.php) |
-| Swift | [`Solution.swift`](./Solution.swift) |
-| Kotlin | [`Solution.kt`](./Solution.kt) |
-| Dart | [`solution.dart`](./solution.dart) |
-| Go | [`solution.go`](./solution.go) |
-| Ruby | [`solution.rb`](./solution.rb) |
-| Scala | [`Solution.scala`](./Solution.scala) |
-| Rust | [`solution.rs`](./solution.rs) |
-| Racket | [`solution.rkt`](./solution.rkt) |
-| Erlang | [`solution.erl`](./solution.erl) |
-| Elixir | [`solution.ex`](./solution.ex) |
-| Cangjie | [`solution.cj`](./solution.cj) |
-
----
-
-<p align="center"><a href="../README.md">⬅ Back to all problems</a></p>
+<p>&nbsp;</p>
+<p><strong>Follow up:</strong> Can you solve it using <code>O(1)</code> (i.e. constant) memory?</p>
