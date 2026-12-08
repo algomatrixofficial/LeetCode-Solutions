@@ -1,24 +1,24 @@
 """
 Brute Force
 
-class MyLinkedList(object):
+class MyLinkedList:
     def __init__(self):
         self.arr = []
 
-    def get(self, index):
+    def get(self, index: int) -> int:
         return self.arr[index] if index < len(self.arr) else -1
 
-    def addAtHead(self, val):
+    def addAtHead(self, val: int) -> None:
         self.addAtIndex(0, val)
 
-    def addAtTail(self, val):
+    def addAtTail(self, val: int) -> None:
         self.addAtIndex(len(self.arr), val)
 
-    def addAtIndex(self, index, val):
+    def addAtIndex(self, index: int, val: int) -> None:
         if index <= len(self.arr):
             self.arr.insert(index, val)
 
-    def deleteAtIndex(self, index):
+    def deleteAtIndex(self, index: int) -> None:
         if index < len(self.arr):
             self.arr.pop(index)
 """
@@ -26,18 +26,18 @@ class MyLinkedList(object):
 """
 Better Approach
 
-class Node(object):
+class Node:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
 
 
-class MyLinkedList(object):
+class MyLinkedList:
     def __init__(self):
         self.dummy = Node()
         self.size = 0
 
-    def get(self, index):
+    def get(self, index: int) -> int:
         if index >= self.size:
             return -1
         curr = self.dummy.next
@@ -45,13 +45,13 @@ class MyLinkedList(object):
             curr = curr.next
         return curr.val
 
-    def addAtHead(self, val):
+    def addAtHead(self, val: int) -> None:
         self.addAtIndex(0, val)
 
-    def addAtTail(self, val):
+    def addAtTail(self, val: int) -> None:
         self.addAtIndex(self.size, val)
 
-    def addAtIndex(self, index, val):
+    def addAtIndex(self, index: int, val: int) -> None:
         if index > self.size:
             return
         prev = self.dummy
@@ -60,7 +60,7 @@ class MyLinkedList(object):
         prev.next = Node(val, prev.next)
         self.size += 1
 
-    def deleteAtIndex(self, index):
+    def deleteAtIndex(self, index: int) -> None:
         if index >= self.size:
             return
         prev = self.dummy
@@ -70,14 +70,14 @@ class MyLinkedList(object):
         self.size -= 1
 """
 
-class Node(object):
+class Node:
     def __init__(self, val=0):
         self.val = val
         self.prev = None
         self.next = None
 
 
-class MyLinkedList(object):
+class MyLinkedList:
     def __init__(self):
         self.head, self.tail = Node(), Node()
         self.head.next, self.tail.prev = self.tail, self.head
@@ -94,18 +94,18 @@ class MyLinkedList(object):
                 curr = curr.prev
         return curr
 
-    def get(self, index):
+    def get(self, index: int) -> int:
         if index >= self.size:
             return -1
         return self.nodeAt(index).val
 
-    def addAtHead(self, val):
+    def addAtHead(self, val: int) -> None:
         self.addAtIndex(0, val)
 
-    def addAtTail(self, val):
+    def addAtTail(self, val: int) -> None:
         self.addAtIndex(self.size, val)
 
-    def addAtIndex(self, index, val):
+    def addAtIndex(self, index: int, val: int) -> None:
         if index > self.size:
             return
         after = self.tail if index == self.size else self.nodeAt(index)
@@ -115,7 +115,7 @@ class MyLinkedList(object):
         before.next = after.prev = node
         self.size += 1
 
-    def deleteAtIndex(self, index):
+    def deleteAtIndex(self, index: int) -> None:
         if index >= self.size:
             return
         node = self.nodeAt(index)
