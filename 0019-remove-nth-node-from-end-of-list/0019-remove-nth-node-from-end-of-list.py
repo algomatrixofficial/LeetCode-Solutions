@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def removeNthFromEnd(self, head, n):
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
         count, curr = 0, head
         while curr:
             count += 1
@@ -19,8 +19,8 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def removeNthFromEnd(self, head, n):
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
         nodes, curr = [], head
         while curr:
             nodes.append(curr)
@@ -32,8 +32,8 @@ class Solution(object):
         return head
 """
 
-class Solution(object):
-    def removeNthFromEnd(self, head, n):
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
         dummy = ListNode(0, head)
         slow = fast = dummy
         for _ in range(n):
