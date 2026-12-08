@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def deleteMiddle(self, head):
+class Solution:
+    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if not head.next:
             return None
         nodes = []
@@ -18,8 +18,8 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def deleteMiddle(self, head):
+class Solution:
+    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if not head.next:
             return None
         n, curr = 0, head
@@ -33,8 +33,8 @@ class Solution(object):
         return head
 """
 
-class Solution(object):
-    def deleteMiddle(self, head):
+class Solution:
+    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if not head.next:
             return None
         slow, fast = head, head.next.next
