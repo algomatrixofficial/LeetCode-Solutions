@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def middleNode(self, head):
+class Solution:
+    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:
         nodes = []
         curr = head
         while curr:
@@ -14,8 +14,8 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def middleNode(self, head):
+class Solution:
+    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:
         n, curr = 0, head
         while curr:
             n += 1
@@ -26,8 +26,8 @@ class Solution(object):
         return curr
 """
 
-class Solution(object):
-    def middleNode(self, head):
+class Solution:
+    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:
         slow = fast = head
         while fast and fast.next:
             slow = slow.next
