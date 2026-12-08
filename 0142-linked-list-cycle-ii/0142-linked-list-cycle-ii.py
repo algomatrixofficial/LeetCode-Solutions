@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def detectCycle(self, head):
+class Solution:
+    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:
         curr = head
         while curr:
             check = head
@@ -19,8 +19,8 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def detectCycle(self, head):
+class Solution:
+    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:
         visited = set()
         curr = head
         while curr:
@@ -31,8 +31,8 @@ class Solution(object):
         return None
 """
 
-class Solution(object):
-    def detectCycle(self, head):
+class Solution:
+    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:
         slow = fast = head
         while fast and fast.next:
             slow = slow.next
