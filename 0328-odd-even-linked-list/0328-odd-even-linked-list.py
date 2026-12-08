@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def oddEvenList(self, head):
+class Solution:
+    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if not head:
             return head
         values = []
@@ -29,8 +29,8 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def oddEvenList(self, head):
+class Solution:
+    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if not head:
             return head
         odds, evens = [], []
@@ -49,8 +49,8 @@ class Solution(object):
         return nodes[0]
 """
 
-class Solution(object):
-    def oddEvenList(self, head):
+class Solution:
+    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if not head or not head.next:
             return head
         odd, even = head, head.next
