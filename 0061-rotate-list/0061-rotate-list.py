@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def rotateRight(self, head, k):
+class Solution:
+    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
         if not head or not head.next:
             return head
         for _ in range(k):
@@ -19,8 +19,8 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def rotateRight(self, head, k):
+class Solution:
+    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
         if not head or not head.next:
             return head
         n, curr = 0, head
@@ -38,8 +38,8 @@ class Solution(object):
         return head
 """
 
-class Solution(object):
-    def rotateRight(self, head, k):
+class Solution:
+    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
         if not head or not head.next:
             return head
         length, tail = 1, head
