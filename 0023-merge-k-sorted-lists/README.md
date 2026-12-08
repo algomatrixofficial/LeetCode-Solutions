@@ -1,57 +1,45 @@
-# 23. Merge k Sorted Lists
+<h2><a href="https://leetcode.com/problems/merge-k-sorted-lists">23. Merge k Sorted Lists</a></h2><h3>Hard</h3><hr><p>You are given an array of <code>k</code> linked-lists <code>lists</code>, each linked-list is sorted in ascending order.</p>
 
-![Hard](https://img.shields.io/badge/Difficulty-Hard-ff375f?style=flat-square) ![Topic](https://img.shields.io/badge/Topic-Linked%20List-6f42c1?style=flat-square) ![Languages](https://img.shields.io/badge/Languages-20-0a7cff?style=flat-square)
+<p><em>Merge all the linked-lists into one sorted linked-list and return it.</em></p>
 
-| | |
-|---|---|
-| 🔗 **LeetCode** | [leetcode.com](https://leetcode.com/problems/merge-k-sorted-lists/) · [leetcode.cn](https://leetcode.cn/problems/merge-k-sorted-lists/) |
-| ▶️ **YouTube** | _Add video link here_ |
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
 
----
+<pre>
+<strong>Input:</strong> lists = [[1,4,5],[1,3,4],[2,6]]
+<strong>Output:</strong> [1,1,2,3,4,4,5,6]
+<strong>Explanation:</strong> The linked-lists are:
+[
+  1-&gt;4-&gt;5,
+  1-&gt;3-&gt;4,
+  2-&gt;6
+]
+merging them into one sorted linked list:
+1-&gt;1-&gt;2-&gt;3-&gt;4-&gt;4-&gt;5-&gt;6
+</pre>
 
-## ▶️ YouTube Description
+<p><strong class="example">Example 2:</strong></p>
 
-<!-- Paste your YouTube video description below -->
+<pre>
+<strong>Input:</strong> lists = []
+<strong>Output:</strong> []
+</pre>
 
-_Coming soon._
+<p><strong class="example">Example 3:</strong></p>
 
----
+<pre>
+<strong>Input:</strong> lists = [[]]
+<strong>Output:</strong> []
+</pre>
 
-## 🧠 Approach
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
 
-_Explain the idea here._
-
-## ⏱️ Complexity
-
-| Time | Space |
-|------|-------|
-| `O(?)` | `O(?)` |
-
-## 💻 Solutions
-
-| Language | File |
-|---|---|
-| C++ | [`solution.cpp`](./solution.cpp) |
-| Java | [`Solution.java`](./Solution.java) |
-| Python | [`solution_python2.py`](./solution_python2.py) |
-| Python3 | [`solution.py`](./solution.py) |
-| C | [`solution.c`](./solution.c) |
-| C# | [`Solution.cs`](./Solution.cs) |
-| JavaScript | [`solution.js`](./solution.js) |
-| TypeScript | [`solution.ts`](./solution.ts) |
-| PHP | [`solution.php`](./solution.php) |
-| Swift | [`Solution.swift`](./Solution.swift) |
-| Kotlin | [`Solution.kt`](./Solution.kt) |
-| Dart | [`solution.dart`](./solution.dart) |
-| Go | [`solution.go`](./solution.go) |
-| Ruby | [`solution.rb`](./solution.rb) |
-| Scala | [`Solution.scala`](./Solution.scala) |
-| Rust | [`solution.rs`](./solution.rs) |
-| Racket | [`solution.rkt`](./solution.rkt) |
-| Erlang | [`solution.erl`](./solution.erl) |
-| Elixir | [`solution.ex`](./solution.ex) |
-| Cangjie | [`solution.cj`](./solution.cj) |
-
----
-
-<p align="center"><a href="../README.md">⬅ Back to all problems</a></p>
+<ul>
+	<li><code>k == lists.length</code></li>
+	<li><code>0 &lt;= k &lt;= 10<sup>4</sup></code></li>
+	<li><code>0 &lt;= lists[i].length &lt;= 500</code></li>
+	<li><code>-10<sup>4</sup> &lt;= lists[i][j] &lt;= 10<sup>4</sup></code></li>
+	<li><code>lists[i]</code> is sorted in <strong>ascending order</strong>.</li>
+	<li>The sum of <code>lists[i].length</code> will not exceed <code>10<sup>4</sup></code>.</li>
+</ul>
