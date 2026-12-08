@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def copyRandomList(self, head):
+class Solution:
+    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
         if not head:
             return None
         copy_head = Node(head.val)
@@ -29,8 +29,8 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def copyRandomList(self, head):
+class Solution:
+    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
         old_to_new = {None: None}
         curr = head
         while curr:
@@ -44,8 +44,8 @@ class Solution(object):
         return old_to_new[head]
 """
 
-class Solution(object):
-    def copyRandomList(self, head):
+class Solution:
+    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
         if not head:
             return None
         curr = head
