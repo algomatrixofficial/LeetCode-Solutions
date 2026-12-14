@@ -1,57 +1,26 @@
-# 54. Spiral Matrix
+<h2><a href="https://leetcode.com/problems/spiral-matrix">54. Spiral Matrix</a></h2><h3>Medium</h3><hr><p>Given an <code>m x n</code> <code>matrix</code>, return <em>all elements of the</em> <code>matrix</code> <em>in spiral order</em>.</p>
 
-![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) ![Topic](https://img.shields.io/badge/Topic-Math%20%26%20Geometry-6f42c1?style=flat-square) ![Languages](https://img.shields.io/badge/Languages-20-0a7cff?style=flat-square)
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2020/11/13/spiral1.jpg" style="width: 242px; height: 242px;" />
+<pre>
+<strong>Input:</strong> matrix = [[1,2,3],[4,5,6],[7,8,9]]
+<strong>Output:</strong> [1,2,3,6,9,8,7,4,5]
+</pre>
 
-| | |
-|---|---|
-| 🔗 **LeetCode** | [leetcode.com](https://leetcode.com/problems/spiral-matrix/) · [leetcode.cn](https://leetcode.cn/problems/spiral-matrix/) |
-| ▶️ **YouTube** | _Add video link here_ |
+<p><strong class="example">Example 2:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2020/11/13/spiral.jpg" style="width: 322px; height: 242px;" />
+<pre>
+<strong>Input:</strong> matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
+<strong>Output:</strong> [1,2,3,4,8,12,11,10,9,5,6,7]
+</pre>
 
----
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
 
-## ▶️ YouTube Description
-
-<!-- Paste your YouTube video description below -->
-
-_Coming soon._
-
----
-
-## 🧠 Approach
-
-_Explain the idea here._
-
-## ⏱️ Complexity
-
-| Time | Space |
-|------|-------|
-| `O(?)` | `O(?)` |
-
-## 💻 Solutions
-
-| Language | File |
-|---|---|
-| C++ | [`solution.cpp`](./solution.cpp) |
-| Java | [`Solution.java`](./Solution.java) |
-| Python | [`solution_python2.py`](./solution_python2.py) |
-| Python3 | [`solution.py`](./solution.py) |
-| C | [`solution.c`](./solution.c) |
-| C# | [`Solution.cs`](./Solution.cs) |
-| JavaScript | [`solution.js`](./solution.js) |
-| TypeScript | [`solution.ts`](./solution.ts) |
-| PHP | [`solution.php`](./solution.php) |
-| Swift | [`Solution.swift`](./Solution.swift) |
-| Kotlin | [`Solution.kt`](./Solution.kt) |
-| Dart | [`solution.dart`](./solution.dart) |
-| Go | [`solution.go`](./solution.go) |
-| Ruby | [`solution.rb`](./solution.rb) |
-| Scala | [`Solution.scala`](./Solution.scala) |
-| Rust | [`solution.rs`](./solution.rs) |
-| Racket | [`solution.rkt`](./solution.rkt) |
-| Erlang | [`solution.erl`](./solution.erl) |
-| Elixir | [`solution.ex`](./solution.ex) |
-| Cangjie | [`solution.cj`](./solution.cj) |
-
----
-
-<p align="center"><a href="../README.md">⬅ Back to all problems</a></p>
+<ul>
+	<li><code>m == matrix.length</code></li>
+	<li><code>n == matrix[i].length</code></li>
+	<li><code>1 &lt;= m, n &lt;= 10</code></li>
+	<li><code>-100 &lt;= matrix[i][j] &lt;= 100</code></li>
+</ul>
