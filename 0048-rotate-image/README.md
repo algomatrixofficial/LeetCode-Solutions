@@ -1,57 +1,27 @@
-# 48. Rotate Image
+<h2><a href="https://leetcode.com/problems/rotate-image">48. Rotate Image</a></h2><h3>Medium</h3><hr><p>You are given an <code>n x n</code> 2D <code>matrix</code> representing an image, rotate the image by <strong>90</strong> degrees (clockwise).</p>
 
-![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) ![Topic](https://img.shields.io/badge/Topic-Math%20%26%20Geometry-6f42c1?style=flat-square) ![Languages](https://img.shields.io/badge/Languages-20-0a7cff?style=flat-square)
+<p>You have to rotate the image <a href="https://en.wikipedia.org/wiki/In-place_algorithm" target="_blank"><strong>in-place</strong></a>, which means you have to modify the input 2D matrix directly. <strong>DO NOT</strong> allocate another 2D matrix and do the rotation.</p>
 
-| | |
-|---|---|
-| 🔗 **LeetCode** | [leetcode.com](https://leetcode.com/problems/rotate-image/) · [leetcode.cn](https://leetcode.cn/problems/rotate-image/) |
-| ▶️ **YouTube** | _Add video link here_ |
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2020/08/28/mat1.jpg" style="width: 500px; height: 188px;" />
+<pre>
+<strong>Input:</strong> matrix = [[1,2,3],[4,5,6],[7,8,9]]
+<strong>Output:</strong> [[7,4,1],[8,5,2],[9,6,3]]
+</pre>
 
----
+<p><strong class="example">Example 2:</strong></p>
+<img alt="" src="https://assets.leetcode.com/uploads/2020/08/28/mat2.jpg" style="width: 500px; height: 201px;" />
+<pre>
+<strong>Input:</strong> matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]
+<strong>Output:</strong> [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
+</pre>
 
-## ▶️ YouTube Description
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
 
-<!-- Paste your YouTube video description below -->
-
-_Coming soon._
-
----
-
-## 🧠 Approach
-
-_Explain the idea here._
-
-## ⏱️ Complexity
-
-| Time | Space |
-|------|-------|
-| `O(?)` | `O(?)` |
-
-## 💻 Solutions
-
-| Language | File |
-|---|---|
-| C++ | [`solution.cpp`](./solution.cpp) |
-| Java | [`Solution.java`](./Solution.java) |
-| Python | [`solution_python2.py`](./solution_python2.py) |
-| Python3 | [`solution.py`](./solution.py) |
-| C | [`solution.c`](./solution.c) |
-| C# | [`Solution.cs`](./Solution.cs) |
-| JavaScript | [`solution.js`](./solution.js) |
-| TypeScript | [`solution.ts`](./solution.ts) |
-| PHP | [`solution.php`](./solution.php) |
-| Swift | [`Solution.swift`](./Solution.swift) |
-| Kotlin | [`Solution.kt`](./Solution.kt) |
-| Dart | [`solution.dart`](./solution.dart) |
-| Go | [`solution.go`](./solution.go) |
-| Ruby | [`solution.rb`](./solution.rb) |
-| Scala | [`Solution.scala`](./Solution.scala) |
-| Rust | [`solution.rs`](./solution.rs) |
-| Racket | [`solution.rkt`](./solution.rkt) |
-| Erlang | [`solution.erl`](./solution.erl) |
-| Elixir | [`solution.ex`](./solution.ex) |
-| Cangjie | [`solution.cj`](./solution.cj) |
-
----
-
-<p align="center"><a href="../README.md">⬅ Back to all problems</a></p>
+<ul>
+	<li><code>n == matrix.length == matrix[i].length</code></li>
+	<li><code>1 &lt;= n &lt;= 20</code></li>
+	<li><code>-1000 &lt;= matrix[i][j] &lt;= 1000</code></li>
+</ul>
