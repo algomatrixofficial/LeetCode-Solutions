@@ -1,43 +1,26 @@
-/*
-Brute Force
-
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
 class Solution {
     public ListNode reverseList(ListNode head) {
-        List<Integer> v = new ArrayList<>();
-        for (ListNode p = head; p != null; p = p.next) v.add(p.val);
-        ListNode p = head;
-        for (int i = v.size() - 1; i >= 0; i--) {
-            p.val = v.get(i);
-            p = p.next;
-        }
-        return head;
-    }
-}
-*/
+        
+        ListNode curr = head,prev = null;
 
-/*
-Better Approach
-
-class Solution {
-    public ListNode reverseList(ListNode head) {
-        if (head == null || head.next == null) return head;
-        ListNode rest = reverseList(head.next);
-        head.next.next = head;
-        head.next = null;
-        return rest;
-    }
-}
-*/
-
-class Solution {
-    public ListNode reverseList(ListNode head) {
-        ListNode prev = null;
-        while (head != null) {
-            ListNode nxt = head.next;
-            head.next = prev;
-            prev = head;
-            head = nxt;
+        while(curr != null){
+            ListNode front = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = front;
         }
         return prev;
+
+
     }
 }
