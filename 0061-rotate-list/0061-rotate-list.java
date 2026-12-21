@@ -1,60 +1,42 @@
-/*
-Brute Force
-
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
 class Solution {
     public ListNode rotateRight(ListNode head, int k) {
-        if (head == null || head.next == null) return head;
-        for (int move = 1; move <= k; move++) {
-            ListNode prev = head;
-            while (prev.next.next != null) prev = prev.next;
-            ListNode last = prev.next;
-            prev.next = null;
-            last.next = head;
-            head = last;
+        if(head == null || head.next == null || k == 0)
+            return head;
+        
+        ListNode curr = head;
+        int length = 1;
+        while(curr.next != null){
+            curr = curr.next;
+            length++;
         }
-        return head;
-    }
-}
-*/
 
-/*
-Better Approach
+        k = k % length;
 
-class Solution {
-    public ListNode rotateRight(ListNode head, int k) {
-        if (head == null || head.next == null) return head;
-        int n = 0;
-        for (ListNode curr = head; curr != null; curr = curr.next) n++;
-        k = k % n;
-        for (int move = 1; move <= k; move++) {
-            ListNode prev = head;
-            while (prev.next.next != null) prev = prev.next;
-            ListNode last = prev.next;
-            prev.next = null;
-            last.next = head;
-            head = last;
-        }
-        return head;
-    }
-}
-*/
+        if(k == 0)
+            return head;
+        
+        curr.next = head;
 
-class Solution {
-    public ListNode rotateRight(ListNode head, int k) {
-        if (head == null || head.next == null) return head;
-        int len = 1;
-        ListNode tail = head;
-        while (tail.next != null) {
-            tail = tail.next;
-            len++;
-        }
-        k = k % len;
-        if (k == 0) return head;
-        tail.next = head;
+        int steps = length - k - 1;
+
         ListNode newTail = head;
-        for (int i = 0; i < len - k - 1; i++) newTail = newTail.next;
-        head = newTail.next;
+
+        for(int i = 0;i<steps;i++)
+            newTail = newTail.next;
+
+        ListNode newHead = newTail.next;
         newTail.next = null;
-        return head;
+        return newHead;
+
     }
 }
