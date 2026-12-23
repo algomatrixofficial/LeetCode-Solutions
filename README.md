@@ -249,6 +249,7 @@ LeetCode-Solutions/
 |  |
 | ------- |
 | [0010-regular-expression-matching](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/0010-regular-expression-matching) |
+| [1545-find-kth-bit-in-nth-binary-string](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/1545-find-kth-bit-in-nth-binary-string) |
 ## Dynamic Programming
 |  |
 | ------- |
@@ -257,4 +258,9 @@ LeetCode-Solutions/
 |  |
 | ------- |
 | [0010-regular-expression-matching](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/0010-regular-expression-matching) |
+| [1545-find-kth-bit-in-nth-binary-string](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/1545-find-kth-bit-in-nth-binary-string) |
+## Simulation
+|  |
+| ------- |
+| [1545-find-kth-bit-in-nth-binary-string](https://github.com/reddyhemanth694/LeetCode-Solutions/tree/master/1545-find-kth-bit-in-nth-binary-string) |
 <!---LeetCode Topics End-->
