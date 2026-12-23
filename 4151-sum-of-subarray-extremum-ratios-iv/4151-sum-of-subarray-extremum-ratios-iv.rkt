@@ -1,0 +1,82 @@
+#|
+Brute Force
+
+(define/contract (extremum-ratio-sum nums)
+  (-> (listof exact-integer?) exact-integer?)
+  (define v (list->vector nums))
+  (define n (vector-length v))
+  (for/sum ([i n])
+    (define-values (mx mn s)
+      (for/fold ([mx (vector-ref v i)] [mn (vector-ref v i)] [s 0]) ([j (in-range i n)])
+        (define a (max mx (vector-ref v j)))
+        (define b (min mn (vector-ref v j)))
+        (values a b (+ s (quotient a b)))))
+    s))
+|#
+
+(define/contract (extremum-ratio-sum nums)
+  (-> (listof exact-integer?) exact-integer?)
+  (define a (list->vector nums))
+  (define n (vector-length a))
+  (define sp
+    (let build ([levels (list a)] [j 1])
+      (if (> (arithmetic-shift 1 j) n)
+          (list->vector (reverse levels))
+          (let* ([prev (car levels)]
+                 [h (arithmetic-shift 1 (- j 1))]
+                 [cur (for/vector ([i (in-range (+ (- n (arithmetic-shift 1 j)) 1))])
+                        (max (vector-ref prev i) (vector-ref prev (+ i h))))])
+            (build (cons cur levels) (+ j 1))))))
+  (define (at b i) (vector-ref (vector-ref sp b) i))
+  (define (rmax l r)
+    (define k (- (integer-length (+ (- r l) 1)) 1))
+    (max (at k l) (at k (+ (- r (arithmetic-shift 1 k)) 1))))
+  (define pl (make-vector n -1))
+  (define nr (make-vector n n))
+  (let loop ([i 0] [st '()])
+    (when (< i n)
+      (define st1
+        (let pop ([s st])
+          (if (and (pair? s) (> (vector-ref a (car s)) (vector-ref a i)))
+              (begin (vector-set! nr (car s) i) (pop (cdr s)))
+              s)))
+      (vector-set! pl i (if (pair? st1) (car st1) -1))
+      (loop (+ i 1) (cons i st1))))
+  (define (left-find p l x)
+    (let up ([p p] [b 0])
+      (define s (+ (- p (arithmetic-shift 1 b)) 1))
+      (if (and (> s l) (< (at b s) x))
+          (up (- s 1) (+ b 1))
+          (let down ([p p] [b b])
+            (if (= b 0)
+                p
+                (let* ([b1 (- b 1)] [s (+ (- p (arithmetic-shift 1 b1)) 1)])
+                  (down (if (and (> s l) (< (at b1 s) x)) (- s 1) p) b1)))))))
+  (define (right-find q r x)
+    (let up ([q q] [b 0])
+      (if (and (< (- (+ q (arithmetic-shift 1 b)) 1) r) (< (at b q) x))
+          (up (+ q (arithmetic-shift 1 b)) (+ b 1))
+          (let down ([q q] [b b])
+            (if (= b 0)
+                q
+                (let ([b1 (- b 1)])
+                  (down (if (and (< (- (+ q (arithmetic-shift 1 b1)) 1) r) (< (at b1 q) x))
+                            (+ q (arithmetic-shift 1 b1))
+                            q)
+                        b1)))))))
+  (for/sum ([i n])
+    (define v (vector-ref a i))
+    (define l (vector-ref pl i))
+    (define r (vector-ref nr i))
+    (define tot (* (- i l) (- r i)))
+    (define lmax (if (> (- i 1) l) (rmax (+ l 1) (- i 1)) 0))
+    (define rmx (if (> (- r 1) i) (rmax (+ i 1) (- r 1)) 0))
+    (define top (max lmax rmx))
+    (let loop ([x (* 2 v)] [p (- i 1)] [q (+ i 1)] [acc tot])
+      (if (> x top)
+          acc
+          (let* ([np (if (<= x lmax) (left-find p l x) p)]
+                 [lp (if (<= x lmax) np l)]
+                 [nq (if (<= x rmx) (right-find q r x) q)]
+                 [rq (if (<= x rmx) nq r)])
+            (loop (+ x v) np nq (+ acc (- tot (* (- i lp) (- rq i))))))))))
