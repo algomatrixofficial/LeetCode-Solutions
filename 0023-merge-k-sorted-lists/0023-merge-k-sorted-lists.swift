@@ -3,7 +3,7 @@ Brute Force
 
 class Solution {
     func mergeKLists(_ lists: [ListNode?]) -> ListNode? {
-        var values: [Int] = []
+        var values = [Int]()
         for head in lists {
             var curr = head
             while let node = curr {
@@ -27,12 +27,6 @@ class Solution {
 Better Approach
 
 class Solution {
-    func mergeKLists(_ lists: [ListNode?]) -> ListNode? {
-        var result: ListNode? = nil
-        for head in lists { result = mergeTwo(result, head) }
-        return result
-    }
-
     func mergeTwo(_ a: ListNode?, _ b: ListNode?) -> ListNode? {
         var first = a, second = b
         let dummy = ListNode(0)
@@ -50,20 +44,26 @@ class Solution {
         tail.next = first ?? second
         return dummy.next
     }
+
+    func mergeKLists(_ lists: [ListNode?]) -> ListNode? {
+        var result: ListNode? = nil
+        for head in lists { result = mergeTwo(result, head) }
+        return result
+    }
 }
 */
 
 class Solution {
     func mergeKLists(_ lists: [ListNode?]) -> ListNode? {
-        var heap: [ListNode] = []
+        var heap = [ListNode]()
         func push(_ node: ListNode) {
             heap.append(node)
             var i = heap.count - 1
             while i > 0 {
-                let parent = (i - 1) / 2
-                if heap[parent].val <= heap[i].val { break }
-                heap.swapAt(parent, i)
-                i = parent
+                let p = (i - 1) / 2
+                if heap[p].val <= heap[i].val { break }
+                heap.swapAt(p, i)
+                i = p
             }
         }
         func pop() -> ListNode {
@@ -73,20 +73,18 @@ class Solution {
                 heap[0] = last
                 var i = 0
                 while true {
-                    let left = 2 * i + 1, right = left + 1
-                    var smallest = i
-                    if left < heap.count && heap[left].val < heap[smallest].val { smallest = left }
-                    if right < heap.count && heap[right].val < heap[smallest].val { smallest = right }
-                    if smallest == i { break }
-                    heap.swapAt(smallest, i)
-                    i = smallest
+                    let l = 2 * i + 1, r = l + 1
+                    var m = i
+                    if l < heap.count && heap[l].val < heap[m].val { m = l }
+                    if r < heap.count && heap[r].val < heap[m].val { m = r }
+                    if m == i { break }
+                    heap.swapAt(m, i)
+                    i = m
                 }
             }
             return top
         }
-        for head in lists {
-            if let head = head { push(head) }
-        }
+        for head in lists { if let h = head { push(h) } }
         let dummy = ListNode(0)
         var tail = dummy
         while !heap.isEmpty {
