@@ -22,8 +22,7 @@ Better Approach
 
 func trap(height []int) int {
     n := len(height)
-    prefixMax := make([]int, n)
-    suffixMax := make([]int, n)
+    prefixMax, suffixMax := make([]int, n), make([]int, n)
     prefixMax[0] = height[0]
     for i := 1; i < n; i++ {
         prefixMax[i] = max(prefixMax[i-1], height[i])
