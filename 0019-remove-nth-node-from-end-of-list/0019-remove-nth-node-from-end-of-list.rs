@@ -3,22 +3,22 @@ Brute Force
 
 impl Solution {
     pub fn remove_nth_from_end(head: Option<Box<ListNode>>, n: i32) -> Option<Box<ListNode>> {
+        let mut head = head;
         let mut count = 0;
-        let mut curr = head.as_ref();
+        let mut curr = &head;
         while let Some(node) = curr {
             count += 1;
-            curr = node.next.as_ref();
+            curr = &node.next;
         }
         if count == n {
             return head.unwrap().next;
         }
-        let mut head = head;
-        let mut node = head.as_mut().unwrap();
-        for _ in 0..(count - n - 1) {
-            node = node.next.as_mut().unwrap();
+        let mut curr = head.as_mut().unwrap();
+        for _ in 0..count - n - 1 {
+            curr = curr.next.as_mut().unwrap();
         }
-        let removed = node.next.take();
-        node.next = removed.and_then(|r| r.next);
+        let removed = curr.next.take();
+        curr.next = removed.unwrap().next;
         head
     }
 }
@@ -50,19 +50,21 @@ impl Solution {
 impl Solution {
     pub fn remove_nth_from_end(head: Option<Box<ListNode>>, n: i32) -> Option<Box<ListNode>> {
         let mut dummy = Box::new(ListNode { val: 0, next: head });
-        let mut fast: *const ListNode = &*dummy;
-        let mut slow: *mut ListNode = &mut *dummy;
-        unsafe {
-            for _ in 0..n {
-                fast = (*fast).next.as_deref().unwrap();
-            }
-            while let Some(next) = (*fast).next.as_deref() {
-                fast = next;
-                slow = (*slow).next.as_deref_mut().unwrap();
-            }
-            let removed = (*slow).next.take();
-            (*slow).next = removed.and_then(|r| r.next);
+        let mut steps = 0;
+        let mut fast: &ListNode = &dummy;
+        for _ in 0..n {
+            fast = fast.next.as_ref().unwrap();
         }
+        while let Some(next) = fast.next.as_ref() {
+            fast = next;
+            steps += 1;
+        }
+        let mut slow: &mut ListNode = &mut dummy;
+        for _ in 0..steps {
+            slow = slow.next.as_mut().unwrap();
+        }
+        let removed = slow.next.take();
+        slow.next = removed.and_then(|node| node.next);
         dummy.next
     }
 }
