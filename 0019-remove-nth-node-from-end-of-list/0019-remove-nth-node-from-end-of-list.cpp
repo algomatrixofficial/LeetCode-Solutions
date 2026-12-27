@@ -5,7 +5,7 @@ class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
         int count = 0;
-        for (ListNode* curr = head; curr != nullptr; curr = curr->next) count++;
+        for (ListNode* curr = head; curr; curr = curr->next) count++;
         if (count == n) return head->next;
         ListNode* curr = head;
         for (int i = 0; i < count - n - 1; i++) curr = curr->next;
@@ -22,7 +22,7 @@ class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
         vector<ListNode*> nodes;
-        for (ListNode* curr = head; curr != nullptr; curr = curr->next) nodes.push_back(curr);
+        for (ListNode* curr = head; curr; curr = curr->next) nodes.push_back(curr);
         int index = nodes.size() - n;
         if (index == 0) return head->next;
         nodes[index - 1]->next = nodes[index]->next;
@@ -38,7 +38,7 @@ public:
         ListNode* slow = &dummy;
         ListNode* fast = &dummy;
         for (int i = 0; i < n; i++) fast = fast->next;
-        while (fast->next != nullptr) {
+        while (fast->next) {
             slow = slow->next;
             fast = fast->next;
         }
