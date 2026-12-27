@@ -1,57 +1,58 @@
-# 20. Valid Parentheses
+<h2><a href="https://leetcode.com/problems/valid-parentheses">20. Valid Parentheses</a></h2><h3>Easy</h3><hr><p>Given a string <code>s</code> containing just the characters <code>&#39;(&#39;</code>, <code>&#39;)&#39;</code>, <code>&#39;{&#39;</code>, <code>&#39;}&#39;</code>, <code>&#39;[&#39;</code> and <code>&#39;]&#39;</code>, determine if the input string is valid.</p>
 
-![Easy](https://img.shields.io/badge/Difficulty-Easy-00b8a3?style=flat-square) ![Topic](https://img.shields.io/badge/Topic-Stack-6f42c1?style=flat-square) ![Languages](https://img.shields.io/badge/Languages-20-0a7cff?style=flat-square)
+<p>An input string is valid if:</p>
 
-| | |
-|---|---|
-| 🔗 **LeetCode** | [leetcode.com](https://leetcode.com/problems/valid-parentheses/) · [leetcode.cn](https://leetcode.cn/problems/valid-parentheses/) |
-| ▶️ **YouTube** | _Add video link here_ |
+<ol>
+	<li>Open brackets must be closed by the same type of brackets.</li>
+	<li>Open brackets must be closed in the correct order.</li>
+	<li>Every close bracket has a corresponding open bracket of the same type.</li>
+</ol>
 
----
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
 
-## ▶️ YouTube Description
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">s = &quot;()&quot;</span></p>
 
-<!-- Paste your YouTube video description below -->
+<p><strong>Output:</strong> <span class="example-io">true</span></p>
+</div>
 
-_Coming soon._
+<p><strong class="example">Example 2:</strong></p>
 
----
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">s = &quot;()[]{}&quot;</span></p>
 
-## 🧠 Approach
+<p><strong>Output:</strong> <span class="example-io">true</span></p>
+</div>
 
-_Explain the idea here._
+<p><strong class="example">Example 3:</strong></p>
 
-## ⏱️ Complexity
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">s = &quot;(]&quot;</span></p>
 
-| Time | Space |
-|------|-------|
-| `O(?)` | `O(?)` |
+<p><strong>Output:</strong> <span class="example-io">false</span></p>
+</div>
 
-## 💻 Solutions
+<p><strong class="example">Example 4:</strong></p>
 
-| Language | File |
-|---|---|
-| C++ | [`solution.cpp`](./solution.cpp) |
-| Java | [`Solution.java`](./Solution.java) |
-| Python | [`solution_python2.py`](./solution_python2.py) |
-| Python3 | [`solution.py`](./solution.py) |
-| C | [`solution.c`](./solution.c) |
-| C# | [`Solution.cs`](./Solution.cs) |
-| JavaScript | [`solution.js`](./solution.js) |
-| TypeScript | [`solution.ts`](./solution.ts) |
-| PHP | [`solution.php`](./solution.php) |
-| Swift | [`Solution.swift`](./Solution.swift) |
-| Kotlin | [`Solution.kt`](./Solution.kt) |
-| Dart | [`solution.dart`](./solution.dart) |
-| Go | [`solution.go`](./solution.go) |
-| Ruby | [`solution.rb`](./solution.rb) |
-| Scala | [`Solution.scala`](./Solution.scala) |
-| Rust | [`solution.rs`](./solution.rs) |
-| Racket | [`solution.rkt`](./solution.rkt) |
-| Erlang | [`solution.erl`](./solution.erl) |
-| Elixir | [`solution.ex`](./solution.ex) |
-| Cangjie | [`solution.cj`](./solution.cj) |
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">s = &quot;([])&quot;</span></p>
 
----
+<p><strong>Output:</strong> <span class="example-io">true</span></p>
+</div>
 
-<p align="center"><a href="../README.md">⬅ Back to all problems</a></p>
+<p><strong class="example">Example 5:</strong></p>
+
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">s = &quot;([)]&quot;</span></p>
+
+<p><strong>Output:</strong> <span class="example-io">false</span></p>
+</div>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>1 &lt;= s.length &lt;= 10<sup>4</sup></code></li>
+	<li><code>s</code> consists of parentheses only <code>&#39;()[]{}&#39;</code>.</li>
+</ul>
