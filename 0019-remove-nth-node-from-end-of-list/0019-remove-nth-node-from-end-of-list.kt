@@ -9,10 +9,10 @@ class Solution {
             count++
             curr = curr.next
         }
-        if (count == n) return head?.next
-        var node = head!!
-        repeat(count - n - 1) { node = node.next!! }
-        node.next = node.next?.next
+        if (count == n) return head!!.next
+        curr = head
+        repeat(count - n - 1) { curr = curr!!.next }
+        curr!!.next = curr!!.next!!.next
         return head
     }
 }
@@ -30,7 +30,7 @@ class Solution {
             curr = curr.next
         }
         val index = nodes.size - n
-        if (index == 0) return head?.next
+        if (index == 0) return head!!.next
         nodes[index - 1].next = nodes[index].next
         return head
     }
@@ -48,7 +48,7 @@ class Solution {
             slow = slow.next!!
             fast = fast.next!!
         }
-        slow.next = slow.next?.next
+        slow.next = slow.next!!.next
         return dummy.next
     }
 }
