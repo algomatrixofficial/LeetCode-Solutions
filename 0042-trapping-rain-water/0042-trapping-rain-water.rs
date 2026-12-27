@@ -38,7 +38,7 @@ impl Solution {
 
 impl Solution {
     pub fn trap(height: Vec<i32>) -> i32 {
-        let (mut left, mut right) = (0, height.len() - 1);
+        let (mut left, mut right) = (0usize, height.len() - 1);
         let (mut left_max, mut right_max, mut total) = (0, 0, 0);
         while left < right {
             if height[left] <= height[right] {
