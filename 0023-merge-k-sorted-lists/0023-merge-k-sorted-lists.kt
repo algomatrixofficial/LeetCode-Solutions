@@ -14,8 +14,8 @@ class Solution {
         values.sort()
         val dummy = ListNode(0)
         var tail = dummy
-        for (value in values) {
-            tail.next = ListNode(value)
+        for (v in values) {
+            tail.next = ListNode(v)
             tail = tail.next!!
         }
         return dummy.next
@@ -27,13 +27,7 @@ class Solution {
 Better Approach
 
 class Solution {
-    fun mergeKLists(lists: Array<ListNode?>): ListNode? {
-        var result: ListNode? = null
-        for (head in lists) result = mergeTwo(result, head)
-        return result
-    }
-
-    private fun mergeTwo(a: ListNode?, b: ListNode?): ListNode? {
+    fun mergeTwo(a: ListNode?, b: ListNode?): ListNode? {
         var first = a
         var second = b
         val dummy = ListNode(0)
@@ -51,12 +45,18 @@ class Solution {
         tail.next = first ?: second
         return dummy.next
     }
+
+    fun mergeKLists(lists: Array<ListNode?>): ListNode? {
+        var result: ListNode? = null
+        for (head in lists) result = mergeTwo(result, head)
+        return result
+    }
 }
 */
 
 class Solution {
     fun mergeKLists(lists: Array<ListNode?>): ListNode? {
-        val heap = java.util.PriorityQueue<ListNode>(compareBy<ListNode> { it.`val` })
+        val heap = java.util.PriorityQueue<ListNode> { a, b -> a.`val`.compareTo(b.`val`) }
         for (head in lists) if (head != null) heap.add(head)
         val dummy = ListNode(0)
         var tail = dummy
