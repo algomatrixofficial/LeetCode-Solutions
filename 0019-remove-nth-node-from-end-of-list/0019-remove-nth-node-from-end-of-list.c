@@ -3,7 +3,7 @@ Brute Force
 
 struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
     int count = 0;
-    for (struct ListNode* curr = head; curr != NULL; curr = curr->next) count++;
+    for (struct ListNode* curr = head; curr; curr = curr->next) count++;
     if (count == n) return head->next;
     struct ListNode* curr = head;
     for (int i = 0; i < count - n - 1; i++) curr = curr->next;
@@ -16,21 +16,13 @@ struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
 Better Approach
 
 struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
-    int size = 0, capacity = 8;
-    struct ListNode** nodes = malloc(capacity * sizeof(struct ListNode*));
-    for (struct ListNode* curr = head; curr != NULL; curr = curr->next) {
-        if (size == capacity) {
-            capacity *= 2;
-            nodes = realloc(nodes, capacity * sizeof(struct ListNode*));
-        }
-        nodes[size++] = curr;
-    }
+    struct ListNode* nodes[31];
+    int size = 0;
+    for (struct ListNode* curr = head; curr; curr = curr->next) nodes[size++] = curr;
     int index = size - n;
-    struct ListNode* result = head;
-    if (index == 0) result = head->next;
-    else nodes[index - 1]->next = nodes[index]->next;
-    free(nodes);
-    return result;
+    if (index == 0) return head->next;
+    nodes[index - 1]->next = nodes[index]->next;
+    return head;
 }
 */
 
@@ -39,7 +31,7 @@ struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
     struct ListNode* slow = &dummy;
     struct ListNode* fast = &dummy;
     for (int i = 0; i < n; i++) fast = fast->next;
-    while (fast->next != NULL) {
+    while (fast->next) {
         slow = slow->next;
         fast = fast->next;
     }
