@@ -22,13 +22,7 @@ class Solution {
 Better Approach
 
 class Solution {
-    public ListNode mergeKLists(ListNode[] lists) {
-        ListNode result = null;
-        for (ListNode head : lists) result = mergeTwo(result, head);
-        return result;
-    }
-
-    private ListNode mergeTwo(ListNode first, ListNode second) {
+    ListNode mergeTwo(ListNode first, ListNode second) {
         ListNode dummy = new ListNode(0);
         ListNode tail = dummy;
         while (first != null && second != null) {
@@ -43,6 +37,12 @@ class Solution {
         }
         tail.next = first != null ? first : second;
         return dummy.next;
+    }
+
+    public ListNode mergeKLists(ListNode[] lists) {
+        ListNode result = null;
+        for (ListNode head : lists) result = mergeTwo(result, head);
+        return result;
     }
 }
 */
