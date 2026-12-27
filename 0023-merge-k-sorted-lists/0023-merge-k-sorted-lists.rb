@@ -24,12 +24,6 @@ end
 =begin
 Better Approach
 
-def merge_k_lists(lists)
-  result = nil
-  lists.each { |head| result = merge_two(result, head) }
-  result
-end
-
 def merge_two(first, second)
   dummy = ListNode.new(0)
   tail = dummy
@@ -46,6 +40,12 @@ def merge_two(first, second)
   tail.next = first || second
   dummy.next
 end
+
+def merge_k_lists(lists)
+  result = nil
+  lists.each { |head| result = merge_two(result, head) }
+  result
+end
 =end
 
 def merge_k_lists(lists)
@@ -54,10 +54,10 @@ def merge_k_lists(lists)
     heap << node
     i = heap.size - 1
     while i > 0
-      parent = (i - 1) / 2
-      break if heap[parent].val <= heap[i].val
-      heap[parent], heap[i] = heap[i], heap[parent]
-      i = parent
+      p = (i - 1) / 2
+      break if heap[p].val <= heap[i].val
+      heap[p], heap[i] = heap[i], heap[p]
+      i = p
     end
   end
   pop = lambda do
@@ -67,14 +67,14 @@ def merge_k_lists(lists)
       heap[0] = last
       i = 0
       loop do
-        left = 2 * i + 1
-        right = left + 1
-        smallest = i
-        smallest = left if left < heap.size && heap[left].val < heap[smallest].val
-        smallest = right if right < heap.size && heap[right].val < heap[smallest].val
-        break if smallest == i
-        heap[smallest], heap[i] = heap[i], heap[smallest]
-        i = smallest
+        l = 2 * i + 1
+        r = l + 1
+        m = i
+        m = l if l < heap.size && heap[l].val < heap[m].val
+        m = r if r < heap.size && heap[r].val < heap[m].val
+        break if m == i
+        heap[m], heap[i] = heap[i], heap[m]
+        i = m
       end
     end
     top
