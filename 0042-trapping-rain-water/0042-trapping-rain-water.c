@@ -17,13 +17,14 @@ int trap(int* height, int heightSize) {
 Better Approach
 
 int trap(int* height, int heightSize) {
-    int n = heightSize, total = 0;
+    int n = heightSize;
     int* prefixMax = malloc(n * sizeof(int));
     int* suffixMax = malloc(n * sizeof(int));
     prefixMax[0] = height[0];
     for (int i = 1; i < n; i++) prefixMax[i] = prefixMax[i - 1] > height[i] ? prefixMax[i - 1] : height[i];
     suffixMax[n - 1] = height[n - 1];
     for (int i = n - 2; i >= 0; i--) suffixMax[i] = suffixMax[i + 1] > height[i] ? suffixMax[i + 1] : height[i];
+    int total = 0;
     for (int i = 0; i < n; i++) total += (prefixMax[i] < suffixMax[i] ? prefixMax[i] : suffixMax[i]) - height[i];
     free(prefixMax);
     free(suffixMax);
