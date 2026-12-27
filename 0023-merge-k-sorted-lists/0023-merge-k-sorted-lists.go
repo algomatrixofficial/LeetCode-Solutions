@@ -22,14 +22,6 @@ func mergeKLists(lists []*ListNode) *ListNode {
 /*
 Better Approach
 
-func mergeKLists(lists []*ListNode) *ListNode {
-    var result *ListNode
-    for _, head := range lists {
-        result = mergeTwo(result, head)
-    }
-    return result
-}
-
 func mergeTwo(first, second *ListNode) *ListNode {
     dummy := &ListNode{}
     tail := dummy
@@ -50,36 +42,63 @@ func mergeTwo(first, second *ListNode) *ListNode {
     }
     return dummy.Next
 }
-*/
-
-type NodeHeap []*ListNode
-
-func (h NodeHeap) Len() int           { return len(h) }
-func (h NodeHeap) Less(i, j int) bool { return h[i].Val < h[j].Val }
-func (h NodeHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
-func (h *NodeHeap) Push(x any)        { *h = append(*h, x.(*ListNode)) }
-func (h *NodeHeap) Pop() any {
-    old := *h
-    node := old[len(old)-1]
-    *h = old[:len(old)-1]
-    return node
-}
 
 func mergeKLists(lists []*ListNode) *ListNode {
-    h := &NodeHeap{}
+    var result *ListNode
+    for _, head := range lists {
+        result = mergeTwo(result, head)
+    }
+    return result
+}
+*/
+
+func mergeKLists(lists []*ListNode) *ListNode {
+    heap := []*ListNode{}
+    push := func(node *ListNode) {
+        heap = append(heap, node)
+        for i := len(heap) - 1; i > 0; {
+            p := (i - 1) / 2
+            if heap[p].Val <= heap[i].Val {
+                break
+            }
+            heap[p], heap[i] = heap[i], heap[p]
+            i = p
+        }
+    }
+    pop := func() *ListNode {
+        top := heap[0]
+        last := len(heap) - 1
+        heap[0] = heap[last]
+        heap = heap[:last]
+        for i := 0; ; {
+            l, r, m := 2*i+1, 2*i+2, i
+            if l < len(heap) && heap[l].Val < heap[m].Val {
+                m = l
+            }
+            if r < len(heap) && heap[r].Val < heap[m].Val {
+                m = r
+            }
+            if m == i {
+                break
+            }
+            heap[m], heap[i] = heap[i], heap[m]
+            i = m
+        }
+        return top
+    }
     for _, head := range lists {
         if head != nil {
-            heap.Push(h, head)
+            push(head)
         }
     }
     dummy := &ListNode{}
     tail := dummy
-    for h.Len() > 0 {
-        smallest := heap.Pop(h).(*ListNode)
+    for len(heap) > 0 {
+        smallest := pop()
         tail.Next = smallest
-        tail = smallest
+        tail = tail.Next
         if smallest.Next != nil {
-            heap.Push(h, smallest.Next)
+            push(smallest.Next)
         }
     }
     return dummy.Next
