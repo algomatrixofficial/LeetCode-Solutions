@@ -24,9 +24,9 @@ class Solution {
     function trap($height) {
         $n = count($height);
         $prefixMax = array_fill(0, $n, 0);
-        $suffixMax = array_fill(0, $n, 0);
         $prefixMax[0] = $height[0];
         for ($i = 1; $i < $n; $i++) $prefixMax[$i] = max($prefixMax[$i - 1], $height[$i]);
+        $suffixMax = array_fill(0, $n, 0);
         $suffixMax[$n - 1] = $height[$n - 1];
         for ($i = $n - 2; $i >= 0; $i--) $suffixMax[$i] = max($suffixMax[$i + 1], $height[$i]);
         $total = 0;
@@ -40,9 +40,7 @@ class Solution {
     function trap($height) {
         $left = 0;
         $right = count($height) - 1;
-        $leftMax = 0;
-        $rightMax = 0;
-        $total = 0;
+        $leftMax = $rightMax = $total = 0;
         while ($left < $right) {
             if ($height[$left] <= $height[$right]) {
                 if ($leftMax > $height[$left]) $total += $leftMax - $height[$left];
