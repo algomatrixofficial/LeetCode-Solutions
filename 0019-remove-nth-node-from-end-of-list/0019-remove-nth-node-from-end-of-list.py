@@ -21,7 +21,8 @@ Better Approach
 
 class Solution:
     def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
-        nodes, curr = [], head
+        nodes = []
+        curr = head
         while curr:
             nodes.append(curr)
             curr = curr.next
