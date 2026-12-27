@@ -4,7 +4,7 @@ Brute Force
 public class Solution {
     public ListNode MergeKLists(ListNode[] lists) {
         var values = new List<int>();
-        foreach (ListNode head in lists)
+        foreach (var head in lists)
             for (ListNode curr = head; curr != null; curr = curr.next) values.Add(curr.val);
         values.Sort();
         ListNode dummy = new ListNode(0);
@@ -22,13 +22,7 @@ public class Solution {
 Better Approach
 
 public class Solution {
-    public ListNode MergeKLists(ListNode[] lists) {
-        ListNode result = null;
-        foreach (ListNode head in lists) result = MergeTwo(result, head);
-        return result;
-    }
-
-    private ListNode MergeTwo(ListNode first, ListNode second) {
+    ListNode MergeTwo(ListNode first, ListNode second) {
         ListNode dummy = new ListNode(0);
         ListNode tail = dummy;
         while (first != null && second != null) {
@@ -44,13 +38,19 @@ public class Solution {
         tail.next = first ?? second;
         return dummy.next;
     }
+
+    public ListNode MergeKLists(ListNode[] lists) {
+        ListNode result = null;
+        foreach (var head in lists) result = MergeTwo(result, head);
+        return result;
+    }
 }
 */
 
 public class Solution {
     public ListNode MergeKLists(ListNode[] lists) {
         var heap = new PriorityQueue<ListNode, int>();
-        foreach (ListNode head in lists)
+        foreach (var head in lists)
             if (head != null) heap.Enqueue(head, head.val);
         ListNode dummy = new ListNode(0);
         ListNode tail = dummy;
