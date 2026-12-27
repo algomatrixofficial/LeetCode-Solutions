@@ -1,8 +1,8 @@
 """
 Brute Force
 
-class Solution(object):
-    def mergeKLists(self, lists):
+class Solution:
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
         values = []
         for head in lists:
             curr = head
@@ -10,8 +10,7 @@ class Solution(object):
                 values.append(curr.val)
                 curr = curr.next
         values.sort()
-        dummy = ListNode(0)
-        tail = dummy
+        dummy = tail = ListNode(0)
         for val in values:
             tail.next = ListNode(val)
             tail = tail.next
@@ -21,16 +20,9 @@ class Solution(object):
 """
 Better Approach
 
-class Solution(object):
-    def mergeKLists(self, lists):
-        result = None
-        for head in lists:
-            result = self.mergeTwo(result, head)
-        return result
-
+class Solution:
     def mergeTwo(self, first, second):
-        dummy = ListNode(0)
-        tail = dummy
+        dummy = tail = ListNode(0)
         while first and second:
             if first.val <= second.val:
                 tail.next = first
@@ -41,18 +33,21 @@ class Solution(object):
             tail = tail.next
         tail.next = first if first else second
         return dummy.next
+
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
+        result = None
+        for head in lists:
+            result = self.mergeTwo(result, head)
+        return result
 """
 
-import heapq
-
-class Solution(object):
-    def mergeKLists(self, lists):
+class Solution:
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
         heap = []
         for i, head in enumerate(lists):
             if head:
                 heapq.heappush(heap, (head.val, i, head))
-        dummy = ListNode(0)
-        tail = dummy
+        dummy = tail = ListNode(0)
         while heap:
             _, i, smallest = heapq.heappop(heap)
             tail.next = smallest
