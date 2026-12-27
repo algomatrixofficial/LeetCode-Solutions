@@ -26,7 +26,7 @@ def remove_nth_from_end(head, n)
     nodes << curr
     curr = curr.next
   end
-  index = nodes.length - n
+  index = nodes.size - n
   return head.next if index == 0
   nodes[index - 1].next = nodes[index].next
   head
